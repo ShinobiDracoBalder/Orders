@@ -9,7 +9,7 @@ builder.Services.AddMudServices();
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
-
+builder.Services.AddScoped(_ => new HttpClient { BaseAddress = new Uri("https://localhost:7148") });
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

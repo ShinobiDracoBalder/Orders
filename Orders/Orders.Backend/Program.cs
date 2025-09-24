@@ -1,11 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.OpenApi.Models;
 using Orders.Backend.Data;
+using Orders.Backend.DependencyInjection;
 using Orders.Backend.Services;
 using Serilog;
 using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Inyectamos dependencias personalizadas usando tu extensión
+builder.Services.InjectDependencies(builder.Configuration);
 // Configurar Serilog para generar un archivo diario
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
@@ -59,13 +64,9 @@ builder.Services.AddSwaggerGen(c =>
           }
         });
 });
-builder.Services.AddDbContext<DataContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DockerConnection"))
-);
-
-// HttpClientFactory
-builder.Services.AddHttpClient();
-builder.Services.AddTransient<SeedDb>();
+//builder.Services.AddDbContext<DataContext>(options =>
+//    options.UseSqlServer(builder.Configuration.GetConnectionString("DockerConnection"))
+//)
 //builder.Services.AddScoped<IApiService, ApiService>();
 //builder.Services.AddScoped<IApiVerificationService, ApiVerificationService>();
 
